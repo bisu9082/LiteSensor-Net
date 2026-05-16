@@ -1,0 +1,125 @@
+{
+  "model": "LiteSensor-Net (widths={32,64,64}, in_ch=16, seq_len=8, INT8 pruned)",
+  "n_parameters": 7702,
+  "n_nonzero_after_prune": 6111,
+  "structural_sparsity_pct": 20.51,
+  "model_bytes_dense_int8": 7758,
+  "model_bytes_sparse_int8": 6167,
+  "model_kB_dense_int8": 7.58,
+  "model_kB_sparse_int8": 6.02,
+  "tensor_arena_bytes_estimate": 1088,
+  "tensor_arena_kB_estimate": 1.06,
+  "max_single_activation_bytes": 512,
+  "activation_layers": [
+    {
+      "layer": "input",
+      "shape": [
+        1,
+        16,
+        8
+      ],
+      "bytes_int8": 128
+    },
+    {
+      "layer": "dsconv1_depthwise",
+      "shape": [
+        1,
+        16,
+        8
+      ],
+      "bytes_int8": 128
+    },
+    {
+      "layer": "dsconv1_pointwise",
+      "shape": [
+        1,
+        32,
+        8
+      ],
+      "bytes_int8": 256
+    },
+    {
+      "layer": "dsconv1_bn_relu",
+      "shape": [
+        1,
+        32,
+        8
+      ],
+      "bytes_int8": 256
+    },
+    {
+      "layer": "dsconv2_depthwise",
+      "shape": [
+        1,
+        32,
+        8
+      ],
+      "bytes_int8": 256
+    },
+    {
+      "layer": "dsconv2_pointwise",
+      "shape": [
+        1,
+        64,
+        8
+      ],
+      "bytes_int8": 512
+    },
+    {
+      "layer": "dsconv2_bn_relu",
+      "shape": [
+        1,
+        64,
+        8
+      ],
+      "bytes_int8": 512
+    },
+    {
+      "layer": "dsconv3_depthwise",
+      "shape": [
+        1,
+        64,
+        8
+      ],
+      "bytes_int8": 512
+    },
+    {
+      "layer": "dsconv3_pointwise",
+      "shape": [
+        1,
+        64,
+        8
+      ],
+      "bytes_int8": 512
+    },
+    {
+      "layer": "dsconv3_bn_relu",
+      "shape": [
+        1,
+        64,
+        8
+      ],
+      "bytes_int8": 512
+    },
+    {
+      "layer": "gap",
+      "shape": [
+        1,
+        64,
+        1
+      ],
+      "bytes_int8": 64
+    },
+    {
+      "layer": "fc",
+      "shape": [
+        1,
+        6
+      ],
+      "bytes_int8": 6
+    }
+  ],
+  "fits_in_stm32h743_sram_pct": 0.6919,
+  "fits_in_nrf5340_sram_pct": 1.3838,
+  "fits_in_esp32s3_sram_pct": 1.3838
+}

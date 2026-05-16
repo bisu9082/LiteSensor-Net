@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper and the software DOI."
+title: "LiteSensor-Net: Drift-Robust Lightweight Deep Learning for CBRN Chemical Threat Classification on Edge Devices"
+version: "1.0.0"
+date-released: "2026-05-11"
+license: Apache-2.0
+authors:
+  - family-names: Kim
+    given-names: Soohwan
+    orcid: "https://orcid.org/0009-0004-7822-4861"
+  - family-names: Shin
+    given-names: Myeongsik
+    orcid: "https://orcid.org/0009-0005-1189-4366"
+  - family-names: Kang
+    given-names: Ku
+    orcid: "https://orcid.org/0000-0001-8739-218X"
+  - family-names: Lee
+    given-names: Doo-Hee
+    orcid: "https://orcid.org/0000-0002-5116-2064"
+  - family-names: Churchill
+    given-names: "David G."
+    orcid: "https://orcid.org/0000-0002-2520-4638"
+  - family-names: Jang
+    given-names: "Yoon Jeong"
+    orcid: "https://orcid.org/0000-0002-5625-2528"
+keywords:
+  - CBRN detection
+  - gas sensor array
+  - edge AI
+  - TinyML
+  - knowledge distillation
+  - sensor drift compensation
+  - electronic nose
+preferred-citation:
+  type: article
+  title: "Drift-Robust Lightweight Deep Learning for CBRN Chemical Threat Classification on Edge Devices: A Benchmark Study Using Open Gas Sensor Datasets"
+  journal: "Molecules"
+  year: 2026
+  authors:
+    - family-names: Kim
+      given-names: Soohwan
+    - family-names: Shin
+      given-names: Myeongsik
+    - family-names: Kang
+      given-names: Ku
+    - family-names: Lee
+      given-names: Doo-Hee
+    - family-names: Churchill
+      given-names: "David G."
+    - family-names: Jang
+      given-names: "Yoon Jeong"
+  doi: "10.3390/molecules-4274054"

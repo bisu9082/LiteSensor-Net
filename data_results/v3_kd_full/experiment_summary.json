@@ -1,0 +1,78 @@
+{
+  "version": "v1_reduced_2026-05-10",
+  "n_seeds": 2,
+  "n_target_batches": 9,
+  "compression_breakdown_R3_14": {
+    "size_fp32_kB": 29.46,
+    "size_int8_only_kB": 7.37,
+    "size_int8_pruned_kB": 5.99,
+    "precision_reduction_pct": 75.0,
+    "sparsity_reduction_pct": 18.7,
+    "total_reduction_pct": 79.67
+  },
+  "sanity_checks_GATE4": {
+    "monotonicity_NC": {
+      "trend": -0.010151143790849675,
+      "passed": true
+    },
+    "baseline_plausibility": {
+      "expected": 0.16666666666666666,
+      "observed": 0.38660976548183856,
+      "passed": true
+    },
+    "cross_condition": {
+      "gap": 0.01621535112462602,
+      "passed": true
+    }
+  },
+  "drift_method_summary": [
+    {
+      "method": "DRCA-fair-20",
+      "mean_acc": 0.4953,
+      "std_acc": 0.1746,
+      "mean_f1": 0.3831,
+      "n": 18
+    },
+    {
+      "method": "KD-DM-05",
+      "mean_acc": 0.3948,
+      "std_acc": 0.1709,
+      "mean_f1": 0.3097,
+      "n": 18
+    },
+    {
+      "method": "KD-DM-10",
+      "mean_acc": 0.4221,
+      "std_acc": 0.1838,
+      "mean_f1": 0.342,
+      "n": 18
+    },
+    {
+      "method": "KD-DM-20",
+      "mean_acc": 0.4791,
+      "std_acc": 0.1879,
+      "mean_f1": 0.3893,
+      "n": 18
+    },
+    {
+      "method": "KD-DM-unsup",
+      "mean_acc": 0.3752,
+      "std_acc": 0.1392,
+      "mean_f1": 0.2473,
+      "n": 18
+    },
+    {
+      "method": "NC",
+      "mean_acc": 0.3866,
+      "std_acc": 0.145,
+      "mean_f1": 0.2612,
+      "n": 18
+    }
+  ],
+  "submitted_claims_to_revise": {
+    "78_percent_reduction": "submitted=78%; revised: precision=75.0% + structural_sparsity=18.7%",
+    "Task_A_100_percent": "submitted=~100% (random splits); see raw_results_drift.csv",
+    "MCU_scale": "edge-board-scale (Cortex-A class)",
+    "LiteSensor_params": "submitted=47,392 params/41 kB; measured=29.46 kB FP32, 5.99 kB INT8 pruned"
+  }
+}

@@ -1,0 +1,34 @@
+# LiteSensor-Net — Drift-Robust Lightweight DL for CBRN Edge Devices
+# Python 3.10 recommended.
+#
+# Install:  pip install -r requirements.txt
+# (alternative: see environment.yml for conda installation)
+
+# === Core scientific stack ===
+numpy>=1.26,<2.0
+pandas>=2.1
+scikit-learn>=1.4,<1.8
+scipy>=1.12
+PyYAML>=6.0
+
+# === Deep learning ===
+# CPU build is sufficient; switch to torch==2.4.0 (CUDA) on GPU hosts.
+torch==2.4.0
+# torchvision is optional and not required by the pipeline.
+
+# === Plotting / figure generation ===
+matplotlib>=3.8
+seaborn>=0.13
+
+# === Statistics ===
+statsmodels>=0.14
+
+# === Optional, deployment ===
+# Uncomment on a Raspberry Pi or edge host for actual INT8 inference timing.
+# tflite-runtime>=2.14
+# codecarbon>=2.3            # energy_per_inference measurement
+# onnx>=1.16                 # ONNX export
+# onnxruntime>=1.18          # ONNX dynamic quantization
+
+# === Testing ===
+pytest>=7.0

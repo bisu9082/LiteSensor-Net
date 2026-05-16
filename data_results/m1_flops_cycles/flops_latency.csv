@@ -1,0 +1,6 @@
+target,clock_MHz,cycles_per_MAC,n_MACs,latency_us_theoretical,latency_us_with_20pct_overhead,note
+STM32H743 (Cortex-M7 + CMSIS-NN),480,1.0,59392,123.7,148.5,INT8 MAC optimized DSP loop
+"STM32H743 (Cortex-M7, naive)",480,4.0,59392,494.9,593.9,non-optimized portable C
+nRF5340 (Cortex-M33),128,1.5,59392,696.0,835.2,TFLite Micro INT8
+ESP32-S3 (Xtensa LX7 + ESP-NN),240,2.0,59392,494.9,593.9,ESP-NN accelerated INT8
+Raspberry Pi 4B (Cortex-A72),1800,0.5,59392,16.5,19.8,NEON SIMD

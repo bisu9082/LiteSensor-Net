@@ -1,0 +1,4 @@
+artifact,size_kB,notes
+FP32 state_dict,37.5,PyTorch native
+Pruned state_dict,37.55,6132 nonzero / 7702 total params
+INT8 deployable (theo),5.99,1 B/param after pruning

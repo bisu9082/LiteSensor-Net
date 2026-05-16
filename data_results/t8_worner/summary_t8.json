@@ -1,0 +1,31 @@
+{
+  "version": "t8_worner_2026-05-11",
+  "n_samples": 624,
+  "n_source": 180,
+  "n_target": 444,
+  "n_features": 62,
+  "source_days": [
+    0.0,
+    7.0,
+    19.0,
+    32.0,
+    35.0,
+    47.0,
+    53.0,
+    56.0,
+    60.0,
+    70.0
+  ],
+  "n_target_days": 26,
+  "per_seed": [
+    {
+      "seed": 113,
+      "NC_full_target": 0.4459,
+      "NC_testsplit": 0.4394,
+      "KD-DM-20": 0.4394,
+      "DRCA-fair-20": 0.3788,
+      "drift_gain_KD_vs_NC_pp": 0.0,
+      "drift_gain_DRCA_vs_NC_pp": -6.06
+    }
+  ]
+}

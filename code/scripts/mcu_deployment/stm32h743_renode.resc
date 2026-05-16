@@ -1,0 +1,27 @@
+# Renode emulator script for STM32H743 + LiteSensor-Net INT8
+#
+# Usage (requires Renode 1.14+):
+#     renode -e "include @stm32h743_renode.resc; start"
+#
+# Provides cycle-accurate emulation of the Cortex-M7 inference loop.
+
+# Boot STM32H7 reference platform
+$bin = @./litesensor_firmware.elf
+
+mach create
+machine LoadPlatformDescription @platforms/cpus/stm32h7_with_arm-cm7.repl
+
+# Performance instrumentation
+machine.GenerateCycleCounter
+showAnalyzer sysbus.usart3
+
+# Load firmware
+sysbus LoadELF $bin
+
+# Run for 1 second of simulated time
+start
+sleep 1
+pause
+
+# Print cycle count
+machine GetCycleCount

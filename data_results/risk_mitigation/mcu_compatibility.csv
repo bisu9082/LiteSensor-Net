@@ -1,0 +1,5 @@
+mcu,sram_kB,model_pct,ram_pct,latency_ms_theo
+"STM32H743 (Cortex-M7, 480 MHz)",1024,0.58,3.1,23.6
+"nRF5340 (Cortex-M33, 128 MHz)",512,1.17,6.19,88.6
+"ESP32-S3 (Xtensa LX7, 240 MHz)",512,1.17,6.19,47.2
+"Raspberry Pi 4B (Cortex-A72, 1800 MHz)",8388608,7e-05,0.0004,6.3

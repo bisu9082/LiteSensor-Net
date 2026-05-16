@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "litesensor-net"
+version = "1.0.0"
+description = "Drift-Robust Lightweight Deep Learning for CBRN Chemical Threat Classification on Edge Devices"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Soohwan Kim" },
+  { name = "Myeongsik Shin" },
+  { name = "Ku Kang" },
+  { name = "Doo-Hee Lee" },
+  { name = "David G. Churchill" },
+  { name = "Yoon Jeong Jang" },
+]
+keywords = ["CBRN", "edge AI", "TinyML", "knowledge distillation", "sensor drift", "electronic nose"]
+classifiers = [
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3.10",
+  "Operating System :: POSIX :: Linux",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "numpy>=1.26,<2.0",
+  "pandas>=2.1",
+  "scikit-learn>=1.4,<1.8",
+  "scipy>=1.12",
+  "PyYAML>=6.0",
+  "torch==2.4.0",
+  "matplotlib>=3.8",
+  "seaborn>=0.13",
+  "statsmodels>=0.14",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+dev = ["pytest>=7.0", "ruff>=0.6.0"]
+
+[project.urls]
+Homepage = "https://github.com/bisu9082/LiteSensor-Net"
+"Paper (Molecules 2026)" = "https://doi.org/10.3390/molecules-4274054"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]   # line-too-long; we use 100 chars throughout

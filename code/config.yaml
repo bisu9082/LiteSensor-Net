@@ -1,0 +1,91 @@
+paths:
+  raw_data_dir: ../data/raw/gas_drift/Dataset
+  results_dir: ../data_results
+  figure_dir: ../figures
+dataset:
+  n_batches: 10
+  n_classes: 6
+  n_features_raw: 128
+  n_features_selected: 64
+cbrn_mapping:
+  1: CWA-I
+  2: CWA-V
+  3: CWA-N
+  4: CWA-L
+  5: CWA-I
+  6: CWA-B
+splits:
+  scheme: chronological_forward_chaining
+  target_labeled_fraction:
+  - 0.05
+  - 0.1
+  - 0.2
+  test_holdout_fraction: 0.3
+models:
+  liteSensor:
+    channel_widths:
+    - 32
+    - 64
+    - 64
+    dropout: 0.3
+    kernel_size: 3
+  mobileNet1D:
+    width_multiplier: 0.5
+    expand_ratio: 4
+  inceptionTime1D:
+    n_filters: 16
+    bottleneck: 8
+    n_modules: 3
+  resNet1D:
+    blocks:
+    - 2
+    - 2
+    - 2
+    base_width: 32
+training:
+  optimizer: adamw
+  lr: 0.003
+  scheduler: cosine_to_1e-5
+  weight_decay: 0.0001
+  batch_size_source: 32
+  batch_size_target: 256
+  epochs_source: 30
+  epochs_pruning_finetune: 5
+  epochs_kd_finetune: 25
+compression:
+  ptq_calibration_size: 512
+  prune_target_sparsity: 0.2
+  prune_method: l1_structured
+  qat_lr: 5.0e-05
+kd_dm:
+  alpha: 0.7
+  temperature: 2.0
+  variants:
+  - supervised_20
+  - supervised_10
+  - supervised_05
+  - unsupervised_pseudolabel
+baselines:
+  drift_compensation:
+  - no_compensation
+  - drca_original
+  - drca_fair_20
+  - lin_zhan_kd_2026
+statistics:
+  seeds:
+  - 17
+  - 42
+  - 113
+  - 271
+  - 314
+  bootstrap_n: 1000
+  bootstrap_ci: 0.95
+  effect_size: cohens_d
+  paired_test: wilcoxon
+sanity_checks:
+  monotonicity: true
+  baseline_plausibility: true
+  cross_condition: true
+reproducibility:
+  deterministic: true
+  cudnn_deterministic: true
